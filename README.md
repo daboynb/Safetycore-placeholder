@@ -73,9 +73,20 @@ adb shell cmd package install-existing com.google.android.safetycore
 ## VirusTotal flags the APK
 
 Some engines report `Android.Riskware.Repack.*`. This is a false positive: the APK contains no code
-at all — just a manifest, see [`app/src/main/AndroidManifest.xml`](app/src/main/AndroidManifest.xml).
+at all — just a manifest, see [`AndroidManifest.xml`](AndroidManifest.xml).
 Heuristics fire because it declares a Google package name while being signed with a different key,
-which is precisely the point of a placeholder. Build it yourself if you prefer.
+which is precisely the point of a placeholder. [Build it yourself](#build) if you prefer.
+
+## Build
+
+You need a JDK and the Android SDK, with `ANDROID_HOME` pointing at the SDK. On Windows, use Git Bash.
+
+```
+sh build.sh
+```
+
+The APK is signed with your own debug key, or with the key in `KEYSTORE_FILE` and `KEYSTORE_PASSWORD` if
+you set them. To replace a placeholder signed with a different key, uninstall the old one first.
 
 # Screenshots
 <p>
@@ -93,3 +104,9 @@ which is precisely the point of a placeholder. Build it yourself if you prefer.
 - v3: Removed unnecessary code and reduced the size from 5.4 MB to 35,4 kB. (This release is signed, you need to uninstall the previuos one)
 
 - v2000000000: Fix for Obtainium users.
+
+- v3000000000001: Built with `aapt2` instead of Gradle. The APK no longer contains any code, and shrinks from
+  35.4 kB to 12.6 kB.
+  Signed with a new, permanent key: uninstall the previous version before installing this one. If you
+  already have the placeholder you can keep it, it blocks the app just as well.
+  Thanks to [s1204IT](https://github.com/s1204IT) and [ITESaurabh](https://github.com/ITESaurabh).

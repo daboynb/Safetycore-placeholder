@@ -1,0 +1,34 @@
+name: Release
+
+on:
+  push:
+    tags: [ "v*" ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    # Holds the signing key. Runs only for v* tags, after a manual approval.
+    environment: release
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Check that the tag matches versionName
+      run: grep -qF "android:versionName=\"${GITHUB_REF_NAME#v}\"" AndroidManifest.xml
+
+    - name: Build and sign
+      env:
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+      run: |
+        printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
+        sh build.sh
+
+    - name: Create draft release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh release create "$GITHUB_REF_NAME" ./*.apk --draft --verify-tag --title "$GITHUB_REF_NAME"

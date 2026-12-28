@@ -26,6 +26,6 @@ body:
   - type: input
     attributes:
       label: Placeholder version you installed
-      placeholder: v2000000000
+      placeholder: v3000000000001
     validations:
       required: false

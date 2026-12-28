@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.google.android.safetycore"
+    android:versionCode="2000000001"
+    android:versionName="3000000000001">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+    <!-- Without hasCode="false", Android rejects an APK that has no classes.dex. -->
+    <application
+        android:hasCode="false"
+        android:label="SafetyCore placeholder" />
+</manifest>
