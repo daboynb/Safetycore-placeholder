@@ -7,6 +7,9 @@
 **[Get the APK from the Releases page](https://github.com/daboynb/Safetycore-placeholder/releases/latest)** — it is not in the file list above.
 
 # Instructions
+Already have an older placeholder? You can keep it, it works the same. If you want the new one, uninstall the
+old one first: it was signed with a different key.
+
 1) Uninstall the app from the [Play Store](https://play.google.com/store/apps/details?id=com.google.android.safetycore).
 2) Download the APK from the [Releases page](https://github.com/daboynb/Safetycore-placeholder/releases/latest).
 3) Install it.
@@ -22,8 +25,8 @@ Nearly every issue opened on this repo is the same one, in one of two shapes:
 - `App not installed as package conflicts with an existing package` — installing by tapping the APK
 - `INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.google.android.safetycore signatures do not match newer version` — installing via adb
 
-Both mean the real SafetyCore is still registered on your device. Android refuses to replace a
-package with one signed by a different key ([AOSP](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/java/android/content/pm/PackageManager.java):
+Both mean that either the real SafetyCore or a placeholder older than v3000000000001 is still on your
+device. Android refuses to replace a package with one signed by a different key ([AOSP](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/java/android/content/pm/PackageManager.java):
 *"a previously installed package of the same name has a different signature than the new package"*).
 
 ## Step 1 — run the triage
